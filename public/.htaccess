@@ -3,6 +3,7 @@
 
 DirectoryIndex index.html
 Options -MultiViews
+ErrorDocument 404 /404.html
 
 <IfModule mod_mime.c>
   AddType text/markdown .md
@@ -26,12 +27,10 @@ Options -MultiViews
   RewriteRule ^api/mcp/?$ /api/mcp.php [L,QSA]
   RewriteRule ^api/mcp-data\.json$ - [F,L]
 
-  # SPA fallback: client-side routes (/about, /contact, /terms, ...) -> index.html
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_URI} !^/(api|\.well-known)/
-  RewriteCond %{REQUEST_URI} !\.[a-z0-9]+$ [NC]
-  RewriteRule ^ /index.html [L]
+  # SPA fallback for known page routes only. Any other URL is not rewritten,
+  # so the server answers with a real 404 status and /404.html.
+  RewriteRule ^(destinations|trips|itineraries|services|venues|about|blog|partner|contact|terms|privacy)/?$ /index.html [NC,L]
+  RewriteRule ^trip/(6-day-istanbul-adventure-culture-nature-sea|bosphorus-sunset-cruise-small-group-yacht|byzantium-hagia-sophia-and-basilica-cistern-shared-tour|cappadocia-hiking-adventure|contemporary-istanbul-modern-art-beyoglu-galataport|fener-balat-heritage-walking-tour|galata-karakoy-jewish-heritage-synagogues-circuit|hike-bike-kayak-in-kas-turkey|immersive-aegean-turkiye-culinary-cultural-tour|immersive-all-turkiye-culinary-cultural-tour|immersive-eastern-turkiye|immersive-eastern-western-turkey|immersive-western-turkiye|immersive-western-turkiye-tour-gallipoli-dalyan-aphrodisias|imperial-istanbul-topkapi-palace-harem-archaeological-museum|istanbul-essentials-1-day-private-guided-tour-pick-up-drop-off|istanbul-kick-start-tour-first-time-visitor-essentials|istanbul-short-break-tour|kadikoy-culinary-walk-street-food-market|lycian-way-hike-in-turkey|ottoman-splendor-suleymaniye-grand-bazaar-spice-market|princes-islands-private-heritage-retreat-buyukada|seven-churches-turkey|shortbreak-eastern-turkiye|sufi-heritage-whirling-dervishes-spiritual-ceremony|sunrise-walking-tour-of-istanbul-with-traditional-breakfast|turkiye-by-rail|two-continents-in-one-day-europe-to-asia-bosphorus-explorer|upper-bosphorus-waterfront-mansions-rumeli-fortress)/?$ /index.html [NC,L]
 </IfModule>
 
 <IfModule mod_headers.c>

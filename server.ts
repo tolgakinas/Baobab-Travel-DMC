@@ -12,6 +12,7 @@ import {
   getMarkdownForPath,
   handleMcpJsonRpc,
 } from './server/agentResources';
+import { createRouteMatcher, loadTripSlugs } from './server/siteRoutes';
 
 dotenv.config();
 
@@ -1761,6 +1762,24 @@ app.get('/:page([a-z0-9-]+).md', (req, res, next) => {
   res.status(200).send(md);
 });
 
+// Known page routes (top-level pages + /trip/<slug> from the sitemap). Everything else is a 404.
+const isKnownPageRoute = createRouteMatcher(loadTripSlugs());
+
+function sendNotFound(req: express.Request, res: express.Response) {
+  res.status(404);
+  res.setHeader('X-Robots-Tag', 'noindex');
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'HEAD') return res.end();
+  if (acceptsMarkdown(req.headers.accept)) {
+    res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+    return res.send(`# 404 Not Found\n\nThe page \`${req.path}\` does not exist on baobabdmc.com.\n\nSee /llms.txt or /sitemap.xml for the list of available pages.\n`);
+  }
+  const candidates = [path.join(process.cwd(), 'dist', '404.html'), path.join(process.cwd(), 'public', '404.html')];
+  const notFoundPage = candidates.find((p) => fs.existsSync(p));
+  if (notFoundPage) return res.sendFile(notFoundPage);
+  return res.type('text/plain').send('404 Not Found');
+}
+
 // RFC 8288 Link header advertisement & Accept: text/markdown content negotiation for page routes
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -1776,7 +1795,8 @@ app.use((req, res, next) => {
     reqPath.startsWith('/@') ||
     reqPath.startsWith('/node_modules/') ||
     reqPath.startsWith('/.well-known/') ||
-    /\.(js|mjs|cjs|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|xml|txt|json|pdf)$/i.test(reqPath)
+    // Any file request (static files decide; unknown ones 404 in the catch-all below)
+    /\.[a-z0-9]+$/i.test(reqPath)
   ) {
     return next();
   }
@@ -1784,6 +1804,15 @@ app.use((req, res, next) => {
   // Emit RFC 8288 Link headers and Vary: Accept on HTML & Markdown page responses
   res.setHeader('Link', AGENT_LINK_HEADER);
   res.setHeader('Vary', 'Accept');
+
+  if (/^\/legal\/?$/i.test(reqPath)) {
+    return res.redirect(301, '/terms');
+  }
+
+  // Unknown URLs get a real 404 instead of the SPA shell with HTTP 200
+  if (!isKnownPageRoute(reqPath)) {
+    return sendNotFound(req, res);
+  }
 
   if (acceptsMarkdown(req.headers.accept)) {
     const md = getMarkdownForPath(reqPath) || getMarkdownForPath('/');
@@ -1809,6 +1838,9 @@ async function startServer() {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath, { dotfiles: 'allow' }));
     app.get('*', (req, res) => {
+      if (!isKnownPageRoute(req.path)) {
+        return sendNotFound(req, res);
+      }
       res.setHeader('Link', AGENT_LINK_HEADER);
       res.setHeader('Vary', 'Accept');
       res.sendFile(path.join(distPath, 'index.html'));

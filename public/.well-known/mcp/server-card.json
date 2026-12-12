@@ -1,0 +1,87 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0.0",
+  "name": "baobab-dmc-turkey",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "baobab-dmc-turkey",
+    "title": "Baobab DMC Turkey",
+    "version": "1.0.0"
+  },
+  "description": "Official Model Context Protocol (MCP) server for Baobab DMC Turkey (TURSAB Group A License #A-15764). Provides structured read-only access to Türkiye destinations, B2B ground services, sample itinerary frameworks, and official Istanbul HQ and USA branch contact details.",
+  "endpoint": "https://baobabdmc.com/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/api/mcp"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_company_profile",
+      "description": "Returns verified legal, licensing (TURSAB A-15764), office addresses, and B2B operational profile for Baobab DMC Turkey.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_destinations",
+      "description": "Lists key operational regions across Türkiye covered by Baobab DMC Turkey with highlights, airports, and optimal seasons.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_sample_itineraries",
+      "description": "Returns curated B2B multi-day Türkiye itinerary frameworks available for white-label partner adaptation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_contact_details",
+      "description": "Returns Istanbul HQ and USA Branch office contact numbers, email, WhatsApp, business hours, and consultation booking link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "baobab://llms.txt",
+      "name": "Baobab DMC LLMs.txt Guide",
+      "description": "Concise Markdown overview of Baobab DMC Turkey services, destinations, and pages.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "baobab://company-profile",
+      "name": "Baobab DMC Company Profile (JSON)",
+      "description": "Structured JSON business profile including TURSAB licensing, offices, and official sameAs profiles.",
+      "mimeType": "application/json"
+    }
+  ],
+  "documentationUrl": "https://baobabdmc.com/llms.txt",
+  "homepageUrl": "https://baobabdmc.com/"
+}

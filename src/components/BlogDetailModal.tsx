@@ -217,9 +217,9 @@ export const BlogDetailModal: React.FC<BlogDetailModalProps> = ({
                 )}
               </div>
 
-              <h1 id="blog-modal-title" className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal leading-tight text-white">
+              <h2 id="blog-modal-title" className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal leading-tight text-white">
                 {post.title}
-              </h1>
+              </h2>
             </div>
           </div>
 

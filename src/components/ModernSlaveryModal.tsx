@@ -120,9 +120,9 @@ export const ModernSlaveryModal: React.FC<ModernSlaveryModalProps> = ({
               </div>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-serif font-bold text-neutral-900 leading-tight">
-              Modern Slavery, Human Trafficking & Fair Labor Statement
-            </h1>
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-neutral-900 leading-tight">
+              Modern Slavery, Human Trafficking &amp; Fair Labor Statement
+            </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-normal">
               Pursuant to the principles of the <strong>UK Modern Slavery Act 2015 (Section 54)</strong>, the <strong>UN Guiding Principles on Business and Human Rights</strong>, and the <strong>International Labour Organization (ILO) Core Conventions</strong>, this statement sets out the actions taken by Baobab DMC Turkey to prevent modern slavery, debt bondage, forced labour, human trafficking, and child exploitation across our incoming tourism operations and regional Turkish supply chains.
             </p>

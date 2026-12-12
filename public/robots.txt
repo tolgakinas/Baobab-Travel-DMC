@@ -3,127 +3,37 @@
 # Official B2B Incoming Tour Operator & Destination Management Company in Turkey
 # Canonical Website: https://baobabdmc.com
 # Sitemap: https://baobabdmc.com/sitemap.xml
+# LLMs Guide: https://baobabdmc.com/llms.txt
+# MCP Server Card: https://baobabdmc.com/.well-known/mcp/server-card.json
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. Google Crawlers (Googlebot, Image, Inspection & AI Overviews)
-# ------------------------------------------------------------------------------
-User-agent: Googlebot
-User-agent: Googlebot-Image
-User-agent: Google-InspectionTool
-User-agent: Google-Extended
-# Allow full access to all indexable pages & rendering resources
-Allow: /
-Allow: /assets/
-Allow: /public/
-Allow: /trip/
-Allow: /blog/
-Allow: /destination/
-Allow: /venues
-Allow: /services
-Allow: /itineraries
-Allow: /sitemap.xml
-Allow: /*.js$
-Allow: /*.css$
-Allow: /*.jpg$
-Allow: /*.jpeg$
-Allow: /*.png$
-Allow: /*.webp$
-Allow: /*.svg$
-Allow: /*.woff$
-Allow: /*.woff2$
-# Protect internal administrative and API routes
-Disallow: /admin
-Disallow: /admin/
-Disallow: /super-admin
-Disallow: /super-admin/
-Disallow: /api/
-Disallow: /auth/
-Disallow: /crm/
-Disallow: /inquiries/
-Disallow: /consultant-portal
-Disallow: /*?*admin=
-Disallow: /*?*token=
-Disallow: /*?*key=
-Disallow: /*?*session=
-
-# ------------------------------------------------------------------------------
-# 2. Bing & Microsoft Crawlers
-# ------------------------------------------------------------------------------
-User-agent: Bingbot
-User-agent: msnbot
-Crawl-delay: 1
-Allow: /
-Allow: /assets/
-Allow: /trip/
-Allow: /blog/
-Allow: /destination/
-Allow: /sitemap.xml
-Disallow: /admin
-Disallow: /super-admin
-Disallow: /api/
-Disallow: /auth/
-Disallow: /consultant-portal
-
-# ------------------------------------------------------------------------------
-# 3. Next-Gen AI & GEO Search Engine Bots (ChatGPT, Perplexity, Applebot)
-#    Enables Baobab DMC recommendations in AI-powered search engines
-# ------------------------------------------------------------------------------
-User-agent: GPTBot
-User-agent: OAI-SearchBot
-User-agent: PerplexityBot
-User-agent: ClaudeBot
-User-agent: anthropic-ai
-User-agent: Applebot
-User-agent: Applebot-Extended
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /trip/
-Allow: /blog/
-Allow: /destination/
-Allow: /venues
-Allow: /services
-Allow: /itineraries
-Disallow: /admin
-Disallow: /super-admin
-Disallow: /api/
-Disallow: /auth/
-Disallow: /consultant-portal
-
-# ------------------------------------------------------------------------------
-# 4. Social Media Rich Snippet Previews (LinkedIn, Twitter/X, Facebook, WhatsApp)
-# ------------------------------------------------------------------------------
-User-agent: Twitterbot
-User-agent: facebookexternalhit
-User-agent: LinkedInBot
-User-agent: WhatsApp
-User-agent: TelegramBot
-User-agent: Slackbot
-Allow: /
-Allow: /public/
-Allow: /*.png$
-Allow: /*.jpg$
-Allow: /*.jpeg$
-Allow: /*.webp$
-Disallow: /admin
-Disallow: /super-admin
-Disallow: /api/
-
-# ------------------------------------------------------------------------------
-# 5. Global Baseline Rules for All Crawlers
+# 1. Global Baseline Rules & Content Signals for All Crawlers and AI Agents
 # ------------------------------------------------------------------------------
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+Allow: /index.md
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/mcp/server-card.json
+Allow: /sitemap.xml
+Allow: /about
+Allow: /contact
+Allow: /partner
+Allow: /terms
+Allow: /privacy
+Allow: /destinations
+Allow: /destination/
+Allow: /trips
+Allow: /trip/
+Allow: /itineraries
+Allow: /services
+Allow: /venues
+Allow: /blog
+Allow: /blog/
 Allow: /assets/
 Allow: /public/
-Allow: /trip/
-Allow: /blog/
-Allow: /destination/
-Allow: /venues
-Allow: /services
-Allow: /itineraries
-Allow: /sitemap.xml
 Allow: /*.js$
 Allow: /*.css$
 Allow: /*.jpg$
@@ -140,6 +50,7 @@ Disallow: /admin/
 Disallow: /super-admin
 Disallow: /super-admin/
 Disallow: /api/
+Allow: /api/mcp
 Disallow: /auth/
 Disallow: /login
 Disallow: /signin
@@ -155,6 +66,114 @@ Disallow: /*?*token=
 Disallow: /*?*session=
 Disallow: /*.env*
 Disallow: /*.log$
+
+# ------------------------------------------------------------------------------
+# 2. Google Crawlers (Googlebot, Image, Inspection & AI Overviews)
+# ------------------------------------------------------------------------------
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Google-InspectionTool
+User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Allow: /llms.txt
+Allow: /.well-known/mcp/server-card.json
+Allow: /about
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /destinations
+Allow: /trips
+Allow: /trip/
+Allow: /blog/
+Allow: /destination/
+Allow: /venues
+Allow: /services
+Allow: /itineraries
+Allow: /sitemap.xml
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /api/
+Allow: /api/mcp
+Disallow: /auth/
+Disallow: /crm/
+Disallow: /inquiries/
+Disallow: /consultant-portal
+
+# ------------------------------------------------------------------------------
+# 3. Bing & Microsoft Crawlers
+# ------------------------------------------------------------------------------
+User-agent: Bingbot
+User-agent: msnbot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Crawl-delay: 1
+Allow: /
+Allow: /llms.txt
+Allow: /.well-known/mcp/server-card.json
+Allow: /about
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /sitemap.xml
+Disallow: /admin
+Disallow: /super-admin
+Disallow: /api/
+Allow: /api/mcp
+Disallow: /auth/
+Disallow: /consultant-portal
+
+# ------------------------------------------------------------------------------
+# 4. AI Search & Agent Crawlers (Search & Grounding Permitted; Training Declined)
+# ------------------------------------------------------------------------------
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Applebot
+User-agent: Applebot-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Allow: /index.md
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/mcp/server-card.json
+Allow: /about
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /destinations
+Allow: /trips
+Allow: /trip/
+Allow: /blog/
+Allow: /destination/
+Allow: /venues
+Allow: /services
+Allow: /itineraries
+Disallow: /admin
+Disallow: /super-admin
+Disallow: /api/
+Allow: /api/mcp
+Disallow: /auth/
+Disallow: /consultant-portal
+
+# ------------------------------------------------------------------------------
+# 5. Social Media Rich Snippet Previews (LinkedIn, Twitter/X, Facebook, WhatsApp)
+# ------------------------------------------------------------------------------
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Slackbot
+Allow: /
+Allow: /public/
+Disallow: /admin
+Disallow: /super-admin
+Disallow: /api/
 
 # ------------------------------------------------------------------------------
 # Canonical Host & XML Sitemap Reference

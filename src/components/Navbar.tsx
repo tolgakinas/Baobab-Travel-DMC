@@ -129,20 +129,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           }`}
         >
           {/* Logo */}
-          <button 
-            onClick={() => handleNavClick('hero')} 
+          <a 
+            href="/"
+            onClick={(e) => { e.preventDefault(); handleNavClick('hero'); }} 
             className="text-left group transition-transform active:scale-95"
             aria-label="Baobab DMC Home"
           >
             <Logo variant="light" size="md" />
-          </button>
+          </a>
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7 text-[13px] xl:text-[13.5px] font-medium tracking-normal text-neutral-700">
             {/* Destinations Dropdown */}
             <div className="relative group" onMouseLeave={() => setDestinationsDropdownOpen(false)}>
-              <button
-                onClick={() => handleNavClick('destinations')}
+              <a
+                href="/destinations"
+                onClick={(e) => { e.preventDefault(); handleNavClick('destinations'); }}
                 onMouseEnter={() => setDestinationsDropdownOpen(true)}
                 className={`flex items-center gap-1 py-2 transition-colors relative ${
                   currentPage === 'destinations' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
@@ -153,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {currentPage === 'destinations' && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
                 )}
-              </button>
+              </a>
 
               {/* Mega Dropdown */}
               {destinationsDropdownOpen && (
@@ -245,8 +247,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Turkey Trips Catalog Link */}
-            <button
-              onClick={() => handleNavClick('trips')}
+            <a
+              href="/trips"
+              onClick={(e) => { e.preventDefault(); handleNavClick('trips'); }}
               className={`py-2 transition-colors relative ${
                 currentPage === 'trips' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
               }`}
@@ -255,10 +258,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {currentPage === 'trips' && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
 
-            <button
-              onClick={() => handleNavClick('services')}
+            <a
+              href="/services"
+              onClick={(e) => { e.preventDefault(); handleNavClick('services'); }}
               className={`py-2 transition-colors relative ${
                 currentPage === 'services' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
               }`}
@@ -267,10 +271,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {currentPage === 'services' && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
 
-            <button
-              onClick={() => handleNavClick('itineraries')}
+            <a
+              href="/itineraries"
+              onClick={(e) => { e.preventDefault(); handleNavClick('itineraries'); }}
               className={`py-2 transition-colors relative ${
                 currentPage === 'itineraries' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
               }`}
@@ -279,10 +284,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {currentPage === 'itineraries' && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
 
-            <button
-              onClick={() => handleNavClick('venues')}
+            <a
+              href="/venues"
+              onClick={(e) => { e.preventDefault(); handleNavClick('venues'); }}
               className={`py-2 transition-colors relative ${
                 currentPage === 'venues' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
               }`}
@@ -291,10 +297,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {currentPage === 'venues' && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
 
-            <button
-              onClick={() => handleNavClick('about')}
+            <a
+              href="/about"
+              onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}
               className={`py-2 transition-colors relative ${
                 currentPage === 'about' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
               }`}
@@ -303,10 +310,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {currentPage === 'about' && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
 
-            <button
-              onClick={() => handleNavClick('blog')}
+            <a
+              href="/blog"
+              onClick={(e) => { e.preventDefault(); handleNavClick('blog'); }}
               className={`py-2 transition-colors relative font-semibold ${
                 currentPage === 'blog' ? 'text-[#F05A28] font-bold' : 'hover:text-[#F05A28]'
               }`}
@@ -315,19 +323,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               {currentPage === 'blog' && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
 
-            <button
-              onClick={() => handleNavClick('partner')}
+            <a
+              href="/partner"
+              onClick={(e) => { e.preventDefault(); handleNavClick('partner'); }}
               className={`py-2 transition-colors relative font-bold ${
-                currentPage === 'partner' ? 'text-[#F05A28]' : 'text-[#F05A28] hover:text-[#D94526]'
+                currentPage === 'partner' || currentPage === 'contact' ? 'text-[#F05A28]' : 'text-[#F05A28] hover:text-[#D94526]'
               }`}
             >
               <span>{t('nav.partner')}</span>
-              {currentPage === 'partner' && (
+              {(currentPage === 'partner' || currentPage === 'contact') && (
                 <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F05A28] rounded-full" />
               )}
-            </button>
+            </a>
           </div>
 
           {/* Action CTA */}

@@ -215,13 +215,24 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               )}
               <li>
-                <button 
-                  onClick={() => handleFooterNav('partner')} 
+                <a 
+                  href="/partner"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('partner'); }} 
                   className="group hover:text-white text-[#F05A28] font-semibold transition-colors flex items-center gap-2"
                 >
                   <Briefcase className="w-3.5 h-3.5 text-[#F05A28] shrink-0" />
                   <span>Partner With Us (B2B)</span>
-                </button>
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/contact"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('contact'); }} 
+                  className="group hover:text-white text-neutral-200 font-semibold transition-colors flex items-center gap-2"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#F05A28] shrink-0" />
+                  <span>Contact Us</span>
+                </a>
               </li>
               {onOpenCalendly && (
                 <li>
@@ -235,67 +246,74 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               )}
               <li>
-                <button 
-                  onClick={() => handleFooterNav('trips')} 
+                <a 
+                  href="/trips"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('trips'); }} 
                   className="group hover:text-white transition-colors flex items-center gap-2 text-neutral-400 hover:text-neutral-200"
                 >
                   <Compass className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#F05A28] shrink-0 transition-colors" />
                   <span>Turkey Trips Portfolio</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleFooterNav('services')} 
+                <a 
+                  href="/services"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('services'); }} 
                   className="group hover:text-white transition-colors flex items-center gap-2 text-neutral-400 hover:text-neutral-200"
                 >
                   <Users className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#F05A28] shrink-0 transition-colors" />
                   <span>Small Group Tours</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleFooterNav('services')} 
+                <a 
+                  href="/services"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('services'); }} 
                   className="group hover:text-white transition-colors flex items-center gap-2 text-neutral-400 hover:text-neutral-200"
                 >
                   <Mountain className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#F05A28] shrink-0 transition-colors" />
-                  <span>Active Treks & Hiking</span>
-                </button>
+                  <span>Active Treks &amp; Hiking</span>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleFooterNav('services')} 
+                <a 
+                  href="/services"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('services'); }} 
                   className="group hover:text-white transition-colors flex items-center gap-2 text-neutral-400 hover:text-neutral-200"
                 >
                   <Anchor className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#F05A28] shrink-0 transition-colors" />
                   <span>Turquoise Coast Gulets</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleFooterNav('venues')} 
+                <a 
+                  href="/venues"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('venues'); }} 
                   className="group hover:text-white transition-colors flex items-center gap-2 text-neutral-400 hover:text-neutral-200"
                 >
                   <Building2 className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#F05A28] shrink-0 transition-colors" />
                   <span>Boutique Cave Suites</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleFooterNav('about')} 
+                <a 
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('about'); }} 
                   className="group hover:text-white transition-colors flex items-center gap-2 text-neutral-400 hover:text-neutral-200"
                 >
                   <Award className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#F05A28] shrink-0 transition-colors" />
-                  <span>Why Baobab DMC</span>
-                </button>
+                  <span>About Baobab DMC</span>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => handleFooterNav('blog')} 
+                <a 
+                  href="/blog"
+                  onClick={(e) => { e.preventDefault(); handleFooterNav('blog'); }} 
                   className="group hover:text-white text-[#F05A28] font-semibold transition-colors flex items-center gap-2"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-[#F05A28] shrink-0" />
-                  <span>Travel Blog & Guides</span>
-                </button>
+                  <span>Travel Blog &amp; Guides</span>
+                </a>
               </li>
               {onOpenSustainableTourism && (
                 <li>
@@ -534,13 +552,41 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             )}
 
-            <button 
-              onClick={() => onNavigate('about')} 
+            <a 
+              href="/about"
+              onClick={(e) => { e.preventDefault(); handleFooterNav('about'); }} 
+              className="hover:text-white text-neutral-300 flex items-center gap-1.5 transition-colors"
+            >
+              <Award className="w-3.5 h-3.5 text-neutral-500" />
+              <span>About Us</span>
+            </a>
+
+            <a 
+              href="/contact"
+              onClick={(e) => { e.preventDefault(); handleFooterNav('contact'); }} 
+              className="hover:text-white text-neutral-300 flex items-center gap-1.5 transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-neutral-500" />
+              <span>Contact</span>
+            </a>
+
+            <a 
+              href="/terms"
+              onClick={(e) => { e.preventDefault(); handleFooterNav('terms'); }} 
+              className="hover:text-white text-neutral-400 flex items-center gap-1.5 transition-colors"
+            >
+              <Scale className="w-3.5 h-3.5 text-neutral-500" />
+              <span>Terms &amp; Conditions</span>
+            </a>
+
+            <a 
+              href="/privacy"
+              onClick={(e) => { e.preventDefault(); handleFooterNav('privacy'); }} 
               className="hover:text-white text-neutral-400 flex items-center gap-1.5 transition-colors"
             >
               <Shield className="w-3.5 h-3.5 text-neutral-500" />
-              <span>Privacy & Terms</span>
-            </button>
+              <span>Privacy Policy</span>
+            </a>
 
             {onOpenModernSlavery && (
               <button 
@@ -573,6 +619,17 @@ export const Footer: React.FC<FooterProps> = ({
             >
               <FileCode className="w-3.5 h-3.5 text-neutral-500" />
               <span>XML Sitemap</span>
+            </a>
+
+            <a
+              href="/llms.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white text-neutral-400 flex items-center gap-1.5 transition-colors"
+              title="View machine-readable LLMs.txt guide"
+            >
+              <FileCode className="w-3.5 h-3.5 text-neutral-500" />
+              <span>LLMs.txt</span>
             </a>
 
             <button

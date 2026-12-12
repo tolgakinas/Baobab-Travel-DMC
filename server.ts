@@ -5,6 +5,13 @@ import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import { Resend } from 'resend';
 import { GoogleGenAI } from '@google/genai';
+import {
+  AGENT_LINK_HEADER,
+  MCP_SERVER_CARD,
+  acceptsMarkdown,
+  getMarkdownForPath,
+  handleMcpJsonRpc,
+} from './server/agentResources';
 
 dotenv.config();
 
@@ -1699,7 +1706,7 @@ app.get('/llms.txt', (req, res) => {
   const rootLlms = path.join(process.cwd(), 'llms.txt');
   const publicLlms = path.join(process.cwd(), 'public', 'llms.txt');
   const llmsPath = fs.existsSync(rootLlms) ? rootLlms : publicLlms;
-  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=172800');
   res.sendFile(llmsPath);
 });
@@ -1709,9 +1716,85 @@ app.get('/llms-full.txt', (req, res) => {
   const rootLlmsFull = path.join(process.cwd(), 'llms-full.txt');
   const publicLlmsFull = path.join(process.cwd(), 'public', 'llms-full.txt');
   const llmsFullPath = fs.existsSync(rootLlmsFull) ? rootLlmsFull : publicLlmsFull;
-  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=172800');
   res.sendFile(llmsFullPath);
+});
+
+// Serve SEP-1649 MCP Server Card at /.well-known/mcp/server-card.json
+app.get('/.well-known/mcp/server-card.json', (req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+  res.status(200).json(MCP_SERVER_CARD);
+});
+
+// Lightweight Streamable HTTP MCP JSON-RPC 2.0 endpoint
+app.get('/api/mcp', (req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.status(200).json({
+    protocol: 'mcp',
+    protocolVersion: MCP_SERVER_CARD.protocolVersion,
+    serverInfo: MCP_SERVER_CARD.serverInfo,
+    serverCard: '/.well-known/mcp/server-card.json',
+    transport: 'streamable-http',
+    instructions: 'Send JSON-RPC 2.0 POST requests (initialize, tools/list, tools/call, resources/list, resources/read) to this endpoint.',
+  });
+});
+
+app.post('/api/mcp', (req, res) => {
+  const { status, payload } = handleMcpJsonRpc(req.body, process.cwd());
+  if (status === 202 && payload === null) {
+    return res.status(202).end();
+  }
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  return res.status(status).json(payload);
+});
+
+// Explicit Markdown alternate endpoints (/index.md, /about.md, /contact.md, /terms.md, /privacy.md, etc.)
+app.get('/:page([a-z0-9-]+).md', (req, res, next) => {
+  const md = getMarkdownForPath(`/${req.params.page}.md`);
+  if (!md) return next();
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Vary', 'Accept');
+  res.setHeader('Link', AGENT_LINK_HEADER);
+  res.setHeader('x-markdown-tokens', String(Math.ceil(md.length / 4)));
+  res.status(200).send(md);
+});
+
+// RFC 8288 Link header advertisement & Accept: text/markdown content negotiation for page routes
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return next();
+  }
+
+  const reqPath = req.path;
+  // Skip API, Vite internals, and binary/static asset requests
+  if (
+    reqPath.startsWith('/api/') ||
+    reqPath.startsWith('/assets/') ||
+    reqPath.startsWith('/src/') ||
+    reqPath.startsWith('/@') ||
+    reqPath.startsWith('/node_modules/') ||
+    reqPath.startsWith('/.well-known/') ||
+    /\.(js|mjs|cjs|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|xml|txt|json|pdf)$/i.test(reqPath)
+  ) {
+    return next();
+  }
+
+  // Emit RFC 8288 Link headers and Vary: Accept on HTML & Markdown page responses
+  res.setHeader('Link', AGENT_LINK_HEADER);
+  res.setHeader('Vary', 'Accept');
+
+  if (acceptsMarkdown(req.headers.accept)) {
+    const md = getMarkdownForPath(reqPath) || getMarkdownForPath('/');
+    if (md) {
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+      res.setHeader('x-markdown-tokens', String(Math.ceil(md.length / 4)));
+      return res.status(200).send(md);
+    }
+  }
+
+  return next();
 });
 
 // Vite middleware & Production Serving
@@ -1724,8 +1807,10 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, { dotfiles: 'allow' }));
     app.get('*', (req, res) => {
+      res.setHeader('Link', AGENT_LINK_HEADER);
+      res.setHeader('Vary', 'Accept');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

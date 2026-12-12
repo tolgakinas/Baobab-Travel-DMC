@@ -31,6 +31,7 @@ import { VenuesPage } from './pages/VenuesPage';
 import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
 import { PartnerPage } from './pages/PartnerPage';
+import { LegalPage } from './pages/LegalPage';
 
 import { Destination, SampleItinerary, VenueShowcase, InquiryFormData, AtlasTrip } from './types';
 import { DESTINATIONS, EXCLUSIVE_VENUES, COMPANY_CONTACT } from './data/dmcData';
@@ -48,7 +49,10 @@ export default function App() {
     if (path.startsWith('/venue') || path.startsWith('/gala') || path.startsWith('/lodge')) return 'venues';
     if (path.startsWith('/about') || path.startsWith('/why-baobab')) return 'about';
     if (path.startsWith('/blog') || path.startsWith('/insight') || path.startsWith('/journal')) return 'blog';
-    if (path.startsWith('/partner') || path.startsWith('/contact') || path.startsWith('/inquir') || path.startsWith('/faq')) return 'partner';
+    if (path.startsWith('/terms') || path.startsWith('/legal')) return 'terms';
+    if (path.startsWith('/privacy')) return 'privacy';
+    if (path.startsWith('/contact') || path.startsWith('/inquir')) return 'contact';
+    if (path.startsWith('/partner') || path.startsWith('/faq')) return 'partner';
     return 'home';
   };
 
@@ -81,9 +85,12 @@ export default function App() {
       itineraries: 'Sample Itinerary Frameworks & Multi-Day Programs | Baobab DMC Turkey',
       services: 'Inbound DMC Services & VIP Ground Operations | Baobab DMC Turkey',
       venues: 'Exclusive Venues, Gala Spaces & Historic Cisterns | Baobab DMC Turkey',
-      about: 'About Us & TURSAB Licensing #12458 | Baobab DMC Turkey',
+      about: `About Us & TURSAB Licensing #${COMPANY_CONTACT.tursabNumber} | Baobab DMC Turkey`,
       blog: 'Turkey Travel Insights & DMC Journal | Baobab DMC Turkey',
-      partner: 'Partner With Us | B2B Travel Trade Partnership | Baobab DMC Turkey'
+      partner: 'Partner With Us | B2B Travel Trade Partnership | Baobab DMC Turkey',
+      contact: 'Contact Us | Istanbul HQ & USA Branch | Baobab DMC Turkey',
+      terms: 'Terms & Conditions | B2B Ground Operations | Baobab DMC Turkey',
+      privacy: 'Privacy Policy | GDPR & KVKK Compliance | Baobab DMC Turkey'
     };
     if (titles[pageId]) {
       document.title = titles[pageId];
@@ -126,7 +133,16 @@ export default function App() {
     else if (pageId === 'venues') targetPath = '/venues';
     else if (pageId === 'about') targetPath = '/about';
     else if (pageId === 'blog') targetPath = '/blog';
-    else if (pageId === 'partner' || pageId === 'contact' || pageId === 'inquiry') {
+    else if (pageId === 'terms' || pageId === 'legal') {
+      targetPath = '/terms';
+      targetPage = 'terms';
+    } else if (pageId === 'privacy') {
+      targetPath = '/privacy';
+      targetPage = 'privacy';
+    } else if (pageId === 'contact' || pageId === 'inquiry') {
+      targetPath = '/contact';
+      targetPage = 'contact';
+    } else if (pageId === 'partner') {
       targetPath = '/partner';
       targetPage = 'partner';
     } else if (pageId === 'faq') {
@@ -318,10 +334,19 @@ export default function App() {
                 />
               )}
 
-              {currentPage === 'partner' && (
+              {(currentPage === 'partner' || currentPage === 'contact') && (
                 <PartnerPage
+                  mode={currentPage === 'contact' ? 'contact' : 'partner'}
                   onOpenInquiry={handleOpenInquiry}
                   onOpenCalendly={handleOpenCalendly}
+                  onNavigateHome={() => handleNavigatePage('home')}
+                />
+              )}
+
+              {(currentPage === 'terms' || currentPage === 'privacy') && (
+                <LegalPage
+                  mode={currentPage === 'terms' ? 'terms' : 'privacy'}
+                  onNavigatePage={handleNavigatePage}
                   onNavigateHome={() => handleNavigatePage('home')}
                 />
               )}

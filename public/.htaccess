@@ -22,6 +22,10 @@ Options -MultiViews
 
   RewriteRule ^legal/?$ /terms [R=301,L]
 
+  # MCP endpoint (Streamable HTTP, JSON-RPC 2.0) handled by PHP
+  RewriteRule ^api/mcp/?$ /api/mcp.php [L,QSA]
+  RewriteRule ^api/mcp-data\.json$ - [F,L]
+
   # SPA fallback: client-side routes (/about, /contact, /terms, ...) -> index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

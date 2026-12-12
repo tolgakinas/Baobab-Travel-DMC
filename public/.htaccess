@@ -36,7 +36,7 @@ Options -MultiViews
 
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|md)$">
-    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header always set Link "</llms.txt>; rel=describedby, </index.md>; rel=alternate, </.well-known/mcp/server-card.json>; rel=describedby, </sitemap.xml>; rel=sitemap"
     Header merge Vary Accept
   </FilesMatch>
   <FilesMatch "\.md$">
